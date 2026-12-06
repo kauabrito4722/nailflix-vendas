@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 268" fill="none">
+<title>Garantia NailFlix de 7 dias</title>
+<defs>
+ <linearGradient id="gold" x1="32" y1="25" x2="218" y2="236" gradientUnits="userSpaceOnUse"><stop stop-color="#98703A"/><stop offset=".22" stop-color="#F6E8B2"/><stop offset=".43" stop-color="#C89B4E"/><stop offset=".65" stop-color="#F7E5A7"/><stop offset="1" stop-color="#946128"/></linearGradient>
+ <linearGradient id="edge" x1="28" y1="128" x2="227" y2="128" gradientUnits="userSpaceOnUse"><stop stop-color="#E7CA82"/><stop offset=".45" stop-color="#A47A37"/><stop offset="1" stop-color="#F5E4AC"/></linearGradient>
+ <radialGradient id="ink" cx="0" cy="0" r="1" gradientTransform="translate(99 76) rotate(63) scale(158)"><stop stop-color="#343039"/><stop offset="1" stop-color="#111015"/></radialGradient>
+ <linearGradient id="type" x1="96" y1="84" x2="156" y2="163" gradientUnits="userSpaceOnUse"><stop stop-color="#F9EDC9"/><stop offset=".5" stop-color="#DBB665"/><stop offset="1" stop-color="#F4DE99"/></linearGradient>
+ <filter id="shadow" x="0" y="0" width="256" height="268" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#352819" flood-opacity=".2"/></filter>
+ <path id="top" d="M 43 135 A 85 85 0 0 1 213 135"/>
+ <path id="bottom" d="M 50 160 A 85 85 0 0 0 206 160"/>
+ <path id="star" d="M0 -5 1.5 -1.6 5 -1.5 2.3 1 .9 4.5 0 2.8 -3.6 4.2 -2.6 .4 -5 -1.5 -1.5 -1.8Z"/>
+</defs>
+<g filter="url(#shadow)">
+<polygon points="128.00,11.00 135.13,19.23 143.27,12.00 149.26,21.09 158.28,14.99 163.04,24.78 172.77,19.91 176.21,30.24 186.50,26.68 188.56,37.37 199.23,35.18 199.87,46.05 210.73,45.27 209.95,56.13 220.82,56.77 218.63,67.44 229.32,69.50 225.76,79.79 236.09,83.23 231.22,92.96 241.01,97.72 234.91,106.74 244.00,112.73 236.77,120.87 245.00,128.00 236.77,135.13 244.00,143.27 234.91,149.26 241.01,158.28 231.22,163.04 236.09,172.77 225.76,176.21 229.32,186.50 218.63,188.56 220.82,199.23 209.95,199.87 210.73,210.73 199.87,209.95 199.23,220.82 188.56,218.63 186.50,229.32 176.21,225.76 172.77,236.09 163.04,231.22 158.28,241.01 149.26,234.91 143.27,244.00 135.13,236.77 128.00,245.00 120.87,236.77 112.73,244.00 106.74,234.91 97.72,241.01 92.96,231.22 83.23,236.09 79.79,225.76 69.50,229.32 67.44,218.63 56.77,220.82 56.13,209.95 45.27,210.73 46.05,199.87 35.18,199.23 37.37,188.56 26.68,186.50 30.24,176.21 19.91,172.77 24.78,163.04 14.99,158.28 21.09,149.26 12.00,143.27 19.23,135.13 11.00,128.00 19.23,120.87 12.00,112.73 21.09,106.74 14.99,97.72 24.78,92.96 19.91,83.23 30.24,79.79 26.68,69.50 37.37,67.44 35.18,56.77 46.05,56.13 45.27,45.27 56.13,46.05 56.77,35.18 67.44,37.37 69.50,26.68 79.79,30.24 83.23,19.91 92.96,24.78 97.72,14.99 106.74,21.09 112.73,12.00 120.87,19.23" fill="url(#gold)" stroke="#B98C47" stroke-width=".7"/>
+<circle cx="128" cy="128" r="104" fill="#211A18"/>
+<circle cx="128" cy="128" r="101" fill="url(#gold)"/>
+<circle cx="128" cy="128" r="95" stroke="#6F4F27" stroke-width=".8"/>
+<circle cx="128" cy="128" r="78" fill="url(#ink)" stroke="#8B652F" stroke-width="1.5"/>
+<circle cx="128" cy="128" r="73" stroke="url(#edge)" stroke-width=".7"/>
+<text fill="#342617" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3"><textPath href="#top" startOffset="50%" text-anchor="middle">GARANTIA</textPath></text>
+<text fill="#342617" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5"><textPath href="#bottom" startOffset="50%" text-anchor="middle">NAILFLIX</textPath></text>
+<g fill="url(#type)"><use href="#star" transform="translate(104 79) scale(.8)"/><use href="#star" transform="translate(128 74)"/><use href="#star" transform="translate(152 79) scale(.8)"/></g>
+<text x="128" y="155" text-anchor="middle" fill="#000" opacity=".3" font-family="Georgia,serif" font-size="89" font-weight="700">7</text>
+<text x="128" y="153" text-anchor="middle" fill="url(#type)" font-family="Georgia,serif" font-size="89" font-weight="700">7</text>
+<text x="129" y="176" text-anchor="middle" fill="#EACD88" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">DIAS</text>
+<path d="m121 192 5 5 10-11" stroke="#DFBB6D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="37" cy="131" r="2" fill="#49331C"/><circle cx="219" cy="131" r="2" fill="#49331C"/>
+</g></svg>

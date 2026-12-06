@@ -1,0 +1,30 @@
+NAILFLIX — PÁGINA DE VENDAS
+
+Projeto independente. Não modifica a área de membros, APIs, banco ou vídeos existentes.
+
+Executar:
+  npm install
+  npm run dev
+
+Verificar e gerar versão de produção:
+  npm run build
+
+A pasta dist é o build estático. vercel.json contém a configuração para um novo projeto Vercel; não reutilizar o projeto de membros para publicar esta página.
+
+Configuração:
+- src/config.ts: links Cakto já encontrados no repositório NailFlix, preços e endereço da área de membros.
+- UTMs são preservadas nos links do checkout.
+- Evento nailflix:checkout-click disponível como ponto de integração. Meta Pixel não está ativo. Nenhum evento de compra é disparado por clique.
+- Fotos: versões WebP dos arquivos existentes da NailFlix.
+- Fichas: prévias SVG renderizadas a partir dos geradores existentes da NailFlix, sem modificar os originais.
+- Vídeos: referências aos arquivos existentes, carregados sob demanda. Nenhum vídeo foi alterado.
+
+ANTES DA PUBLICAÇÃO:
+- Confirmar produtos, valores e links no checkout Cakto e o fluxo completo de acesso.
+- Substituir o mockup demonstrativo por capturas aprovadas da interface autenticada.
+- Confirmar as coleções Canva e substituir os estudos visuais identificados como demonstrativos.
+- Conferir a diferença entre os benefícios da oferta e o que a área de membros já libera ao Básico, sem alterar a área de membros nesta entrega.
+- Configurar URL de produção, URL absoluta de og:image e informações comerciais/políticas aprovadas.
+- Configurar Pixel e consentimento somente com dados confirmados.
+
+Sem publicação. Nenhuma credencial privada foi incluída neste projeto.
