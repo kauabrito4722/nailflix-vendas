@@ -14,8 +14,8 @@ export function RevealTitle({ text, accent = '' }: { text: string; accent?: stri
  const reduced = useReducedMotion();
  const words = text.trim().split(/\s+/);
  const emphasis = accent.trim().split(/\s+/).filter(Boolean);
- return <h2 className="word-reveal-title" aria-label={`${text} ${accent}`.trim()}>
-   <span aria-hidden="true">{words.map((word,i)=><span className="title-word-mask" key={`main-${i}`}><motion.span initial={reduced?false:{y:'110%',opacity:0}} whileInView={{y:0,opacity:1}} viewport={{once:true,amount:.5}} transition={{duration:reduced?0:.65,delay:reduced?0:i*.065,ease:[.16,1,.3,1]}}>{word}</motion.span>{' '}</span>)}</span>
-   {emphasis.length>0&&<em aria-hidden="true">{' '}{emphasis.map((word,i)=><span className="title-word-mask" key={`accent-${i}`}><motion.span initial={reduced?false:{y:'110%',opacity:0}} whileInView={{y:0,opacity:1}} viewport={{once:true,amount:.5}} transition={{duration:reduced?0:.65,delay:reduced?0:(words.length+i)*.065,ease:[.16,1,.3,1]}}>{word}</motion.span>{' '}</span>)}</em>}
- </h2>;
+ return <motion.h2 initial={reduced?false:"hidden"} whileInView="visible" viewport={{once:true,amount:.2}} className="word-reveal-title" aria-label={`${text} ${accent}`.trim()}>
+   <span aria-hidden="true">{words.map((word,i)=><span className="title-word-mask" key={`main-${i}`}><motion.span variants={{hidden:{y:'110%',opacity:0},visible:{y:0,opacity:1}}} transition={{duration:reduced?0:.65,delay:reduced?0:i*.065,ease:[.16,1,.3,1]}}>{word}</motion.span>{' '}</span>)}</span>
+   {emphasis.length>0&&<em aria-hidden="true">{' '}{emphasis.map((word,i)=><span className="title-word-mask" key={`accent-${i}`}><motion.span variants={{hidden:{y:'110%',opacity:0},visible:{y:0,opacity:1}}} transition={{duration:reduced?0:.65,delay:reduced?0:(words.length+i)*.065,ease:[.16,1,.3,1]}}>{word}</motion.span>{' '}</span>)}</em>}
+ </motion.h2>;
 }
