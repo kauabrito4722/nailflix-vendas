@@ -169,19 +169,12 @@
   color: #cab8c3;
   font-size: 14px;
 }
-.illustrative-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 3vw, 22px);
-  max-width: 920px;
-  margin: 0 auto;
-}
 .illustrative-card {
   margin: 0;
   min-width: 0;
 }
 .illustrative-frame {
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 4 / 5;
   position: relative;
   background: #0c090d;
   border: 1px solid #755468;
@@ -236,14 +229,14 @@
   margin: 32px 0 12px;
   font-size: 13px;
 }
-.feedback-screenshots {
+.feedback-carousel {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: min(43%, 345px);
-  gap: 14px;
-  max-width: 820px;
+  grid-auto-columns: clamp(210px, 28vw, 290px);
+  gap: 16px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
@@ -251,33 +244,25 @@
   cursor: grab;
   user-select: none;
 }
-.feedback-screenshots[data-dragging=true] {
+.feedback-carousel .illustrative-card {
+  scroll-snap-align: start;
+}
+.feedback-carousel[data-dragging=true] {
   scroll-snap-type: none;
+}
+.feedback-carousel[data-dragging=true],
+.feedback-carousel[data-dragging=true] button {
   cursor: grabbing;
 }
-.feedback-screenshots button {
-  border: 1px solid #755468;
-  border-radius: 14px;
-  background: #100d12;
-  padding: 0;
-  overflow: hidden;
-  cursor: inherit;
-  scroll-snap-align: start;
-  aspect-ratio: 1179 / 1292;
-}
-.feedback-screenshots img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.feedback-carousel .illustrative-frame :is(img, video) {
   object-fit: contain;
 }
+.feedback-carousel .feedback-print button {
+  background: #0c090d;
+}
 @media (max-width: 680px) {
-  .illustrative-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .feedback-carousel {
+    grid-auto-columns: min(80%, 300px);
     gap: 12px;
-    max-width: 460px;
-  }
-  .feedback-screenshots {
-    grid-auto-columns: 82%;
   }
 }

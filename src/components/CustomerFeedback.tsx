@@ -2,12 +2,22 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { Play } from 'lucide-react';
 import { Modal, Reveal } from './UI';
 
-const videoIds = [1, 2, 3, 4] as const;
+
 
 const feedbackImages = [
   { src: '/images/nailflix-feedback-1.webp', title: 'Inspirações no atendimento' },
   { src: '/images/nailflix-feedback-2.webp', title: 'Guia de esmaltes e Kit Instagram' },
   { src: '/images/nailflix-feedback-3.webp', title: 'Primeira francesinha' },
+] as const;
+
+const feedbackItems = [
+  { kind: 'video', id: 1 },
+  { kind: 'print', image: feedbackImages[0] },
+  { kind: 'video', id: 2 },
+  { kind: 'print', image: feedbackImages[1] },
+  { kind: 'video', id: 3 },
+  { kind: 'print', image: feedbackImages[2] },
+  { kind: 'video', id: 4 },
 ] as const;
 
 export function CustomerFeedback() {
@@ -20,7 +30,7 @@ export function CustomerFeedback() {
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     dragged.current = false;
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest('video')) return;
     drag.current = { id: event.pointerId, x: event.clientX, scrollLeft: event.currentTarget.scrollLeft };
   }
 
@@ -56,38 +66,8 @@ export function CustomerFeedback() {
         <h2 id="feedback-title">O que as alunas dizem</h2>
         <p>Relatos de quem usa a NailFlix.</p>
       </Reveal>
-      <div className="illustrative-grid">
-        {videoIds.map((id) => {
-          const poster = `/images/nailflix-depoimento-${id}.webp`;
-          const title = `Depoimento em vídeo ${id}`;
-          return (
-            <figure className="illustrative-card" key={id}>
-              <div className="illustrative-frame">
-                {active === id ? (
-                  <video
-                    aria-label={title}
-                    src={`/videos/nailflix-depoimento-${id}.mp4`}
-                    poster={poster}
-                    controls
-                    playsInline
-                    autoPlay
-                  >
-                    <track kind="captions" src={`/videos/nailflix-depoimento-${id}.vtt`} srcLang="pt-BR" label="Português" default/>
-                  </video>
-                ) : (
-                  <button type="button" onClick={() => setActive(id)} aria-label={`Reproduzir ${title.toLowerCase()}`}>
-                    <img src={poster} alt="" width={360} height={640} loading="lazy"/>
-                    <span className="illustrative-play" aria-hidden="true"><Play size={22} fill="currentColor"/></span>
-                  </button>
-                )}
-              </div>
-              <figcaption>{title} <span>10 s</span></figcaption>
-            </figure>
-          );
-        })}
-      </div>
-      <p className="feedback-drag-hint" id="feedback-drag-hint">Arraste para os lados · Toque para ampliar</p>
-      <div className="feedback-screenshots" role="region" aria-label="Carrossel de prints"
+      <p className="feedback-drag-hint" id="feedback-drag-hint">Arraste para os lados · Toque para assistir ou ampliar</p>
+      <div className="feedback-carousel" role="region" aria-label="Carrossel de depoimentos"
         aria-describedby="feedback-drag-hint" tabIndex={0}
         onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
         onPointerCancel={endDrag} onLostPointerCapture={endDrag}
@@ -95,13 +75,49 @@ export function CustomerFeedback() {
         onClickCapture={event => {
           if (dragged.current && event.detail > 0) event.stopPropagation();
         }}>
-        {feedbackImages.map(image => (
-          <button type="button" key={image.src} onClick={() => setExpanded(image)}
-            aria-label={`Ampliar print: ${image.title}`}>
-            <img src={image.src} alt={`Conversa sobre ${image.title.toLowerCase()}`} loading="lazy" draggable={false}/>
-          </button>
-        ))}
+        {feedbackItems.map(item => {
+          if (item.kind === 'print') {
+            const image = item.image;
+            return (
+              <figure className="illustrative-card" key={image.src}>
+                <div className="illustrative-frame feedback-print">
+                  <button type="button" onClick={() => setExpanded(image)}
+                    aria-label={`Ampliar print: ${image.title}`}>
+                    <img src={image.src} alt={`Conversa sobre ${image.title.toLowerCase()}`}
+                      loading="lazy" draggable={false}/>
+                  </button>
+                </div>
+                <figcaption>{image.title} <span>Print</span></figcaption>
+              </figure>
+            );
+          }
+
+          const { id } = item;
+          const poster = `/images/nailflix-depoimento-${id}.webp`;
+          const title = `Depoimento em vídeo ${id}`;
+          return (
+            <figure className="illustrative-card" key={id}>
+              <div className="illustrative-frame">
+                {active === id ? (
+                  <video aria-label={title} src={`/videos/nailflix-depoimento-${id}.mp4`}
+                    poster={poster} controls playsInline autoPlay>
+                    <track kind="captions" src={`/videos/nailflix-depoimento-${id}.vtt`}
+                      srcLang="pt-BR" label="Português" default/>
+                  </video>
+                ) : (
+                  <button type="button" onClick={() => setActive(id)}
+                    aria-label={`Reproduzir ${title.toLowerCase()}`}>
+                    <img src={poster} alt="" width={360} height={640} loading="lazy" draggable={false}/>
+                    <span className="illustrative-play" aria-hidden="true"><Play size={22} fill="currentColor"/></span>
+                  </button>
+                )}
+              </div>
+              <figcaption>{title} <span>Vídeo · 10 s</span></figcaption>
+            </figure>
+          );
+        })}
       </div>
+
       {expanded && (
         <Modal onClose={closeImage} title={expanded.title}>
           <img className="tutorial-cover-expanded" src={expanded.src}
