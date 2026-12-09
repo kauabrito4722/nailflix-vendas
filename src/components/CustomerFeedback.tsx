@@ -1,26 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { Reveal } from './UI';
+import { Modal, Reveal } from './UI';
 
 const videoIds = [1, 2] as const;
 
-const writtenFeedback = [
-  {
-    topic: 'Inspirações no atendimento',
-    quote: 'Usei as inspirações do app hoje na mesa e a cliente escolheu na hora ✨',
-  },
-  {
-    topic: 'Guia de esmaltes',
-    quote: 'Comecei do zero e o guia de esmalte me salvou, agora sei qual cor usar em cada estação 💅',
-  },
-  {
-    topic: 'Tutoriais na prática',
-    quote: 'Oi! Consegui fazer a francesinha sozinha pela primeira vez 😻',
-  },
+const feedbackImages = [
+  { src: '/images/nailflix-feedback-1.webp', title: 'Inspirações no atendimento' },
+  { src: '/images/nailflix-feedback-2.webp', title: 'Guia de esmaltes e Kit Instagram' },
+  { src: '/images/nailflix-feedback-3.webp', title: 'Primeira francesinha' },
 ] as const;
 
 export function CustomerFeedback() {
   const [active, setActive] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState<(typeof feedbackImages)[number] | null>(null);
+  const closeImage = useCallback(() => setExpanded(null), []);
   const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -65,14 +58,20 @@ export function CustomerFeedback() {
           );
         })}
       </div>
-      <div className="written-feedback">
-        {writtenFeedback.map(({ topic, quote }) => (
-          <figure className="written-feedback-card" key={topic}>
-            <figcaption>{topic}</figcaption>
-            <blockquote>“{quote}”</blockquote>
-          </figure>
+      <div className="feedback-screenshots">
+        {feedbackImages.map(image => (
+          <button type="button" key={image.src} onClick={() => setExpanded(image)}
+            aria-label={`Ampliar print: ${image.title}`}>
+            <img src={image.src} alt={`Conversa sobre ${image.title.toLowerCase()}`} loading="lazy"/>
+          </button>
         ))}
       </div>
+      {expanded && (
+        <Modal onClose={closeImage} title={expanded.title}>
+          <img className="tutorial-cover-expanded" src={expanded.src}
+            alt={`Conversa sobre ${expanded.title.toLowerCase()}`}/>
+        </Modal>
+      )}
     </section>
   );
 }
