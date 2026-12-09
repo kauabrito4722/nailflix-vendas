@@ -285,3 +285,28 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* Perguntas em cartões claros e compactos. */
+.clean-page .reference-faq {
+  background: #f8f4ef;
+}
+.clean-page .reference-faq .faq-list {
+  gap: 10px;
+  max-width: 760px;
+}
+.clean-page .reference-faq .faq-item {
+  border-color: #e9ddd4;
+}
+.clean-page .reference-faq .faq-item button {
+  min-height: 62px;
+  padding: 12px 19px;
+}
+.clean-page .reference-faq .faq-toggle {
+  border: 0;
+  background: transparent;
+}
+.clean-page .reference-faq .faq-toggle svg {
+  color: #88682f;
+}
+.clean-page .reference-faq .faq-item [role=region] > p {
+  padding: 0 19px 19px;
+}
