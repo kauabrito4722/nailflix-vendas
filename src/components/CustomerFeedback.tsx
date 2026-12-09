@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Play } from 'lucide-react';
 import { Modal, Reveal } from './UI';
 
@@ -15,6 +15,34 @@ export function CustomerFeedback() {
   const [expanded, setExpanded] = useState<(typeof feedbackImages)[number] | null>(null);
   const closeImage = useCallback(() => setExpanded(null), []);
   const section = useRef<HTMLElement>(null);
+  const drag = useRef<{ id: number; x: number; scrollLeft: number } | null>(null);
+  const dragged = useRef(false);
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    dragged.current = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag.current = { id: event.pointerId, x: event.clientX, scrollLeft: event.currentTarget.scrollLeft };
+  }
+
+  function moveDrag(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return;
+    const distance = event.clientX - start.x;
+    if (!dragged.current && Math.abs(distance) < 6) return;
+    const track = event.currentTarget;
+    if (!dragged.current) {
+      dragged.current = true;
+      track.dataset.dragging = 'true';
+      track.setPointerCapture(event.pointerId);
+    }
+    track.scrollLeft = start.scrollLeft - distance;
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    if (drag.current?.id !== event.pointerId) return;
+    drag.current = null;
+    delete event.currentTarget.dataset.dragging;
+  }
 
   useEffect(() => {
     if (window.location.hash === '#videos') {
@@ -58,11 +86,19 @@ export function CustomerFeedback() {
           );
         })}
       </div>
-      <div className="feedback-screenshots">
+      <p className="feedback-drag-hint" id="feedback-drag-hint">Arraste para os lados · Toque para ampliar</p>
+      <div className="feedback-screenshots" role="region" aria-label="Carrossel de prints"
+        aria-describedby="feedback-drag-hint" tabIndex={0}
+        onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag}
+        onPointerCancel={endDrag} onLostPointerCapture={endDrag}
+        onPointerLeave={event => { if (!dragged.current) endDrag(event); }}
+        onClickCapture={event => {
+          if (dragged.current && event.detail > 0) event.stopPropagation();
+        }}>
         {feedbackImages.map(image => (
           <button type="button" key={image.src} onClick={() => setExpanded(image)}
             aria-label={`Ampliar print: ${image.title}`}>
-            <img src={image.src} alt={`Conversa sobre ${image.title.toLowerCase()}`} loading="lazy"/>
+            <img src={image.src} alt={`Conversa sobre ${image.title.toLowerCase()}`} loading="lazy" draggable={false}/>
           </button>
         ))}
       </div>
