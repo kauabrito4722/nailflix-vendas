@@ -1,23 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Play } from 'lucide-react';
 import { Modal, Reveal } from './UI';
-
-
-
 const feedbackImages = [
-  { src: '/images/nailflix-feedback-1.webp', title: 'Inspirações no atendimento' },
-  { src: '/images/nailflix-feedback-2.webp', title: 'Guia de esmaltes e Kit Instagram' },
-  { src: '/images/nailflix-feedback-3.webp', title: 'Primeira francesinha' },
+  { src: '/images/nailflix-conversa-1.webp', title: 'Francesinha com cerejas' },
+  { src: '/images/nailflix-conversa-2.webp', title: 'Primeiras unhas de Natal' },
+  { src: '/images/nailflix-conversa-3.webp', title: 'Francesinha amarela com cerejas' },
+  { src: '/images/nailflix-conversa-4.webp', title: 'Francesinha azul' },
+  { src: '/images/nailflix-conversa-5.webp', title: 'Francesinha clássica' },
 ] as const;
 
 const feedbackItems = [
   { kind: 'video', id: 1 },
-  { kind: 'print', image: feedbackImages[0] },
   { kind: 'video', id: 2 },
-  { kind: 'print', image: feedbackImages[1] },
-  { kind: 'video', id: 3 },
-  { kind: 'print', image: feedbackImages[2] },
-  { kind: 'video', id: 4 },
+  ...feedbackImages.map(image => ({ kind: 'print', image }) as const),
 ] as const;
 
 export function CustomerFeedback() {
@@ -87,7 +82,6 @@ export function CustomerFeedback() {
                       loading="lazy" draggable={false}/>
                   </button>
                 </div>
-                <figcaption>{image.title} <span>Print</span></figcaption>
               </figure>
             );
           }
@@ -112,7 +106,6 @@ export function CustomerFeedback() {
                   </button>
                 )}
               </div>
-              <figcaption>{title} <span>Vídeo · 10 s</span></figcaption>
             </figure>
           );
         })}

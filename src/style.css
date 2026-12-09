@@ -158,7 +158,8 @@
 @media(hover:none),(pointer:coarse){.pointer-glow:after{opacity:.4;background:radial-gradient(ellipse at 50% 0,#d5ab681a,transparent 70%)}}
 @media(prefers-reduced-motion:reduce){.title-word-mask>span{transform:none!important;opacity:1!important}.pointer-glow:after{transition:none;background:none;opacity:0!important}}
 .illustrative-videos {
-  background: #151016;
+  background: #f7f1ec;
+  color: #2d2029;
   text-align: center;
 }
 .illustrative-videos h2 {
@@ -166,7 +167,7 @@
 }
 .illustrative-videos p {
   margin: 12px 0 26px;
-  color: #cab8c3;
+  color: #6e515e;
   font-size: 14px;
 }
 .illustrative-card {
@@ -174,11 +175,12 @@
   min-width: 0;
 }
 .illustrative-frame {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 9 / 18;
   position: relative;
   background: #0c090d;
-  border: 1px solid #755468;
-  border-radius: 15px;
+  border: clamp(4px, .45vw, 7px) solid #1d151b;
+  border-radius: clamp(18px, 2vw, 30px);
+  box-shadow: 0 12px 24px #38213129;
   overflow: hidden;
 }
 .illustrative-frame :is(video, button, img) {
@@ -212,19 +214,6 @@
   color: #fff;
   background: #391526de;
 }
-.illustrative-card figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 8px;
-  padding: 9px 2px 0;
-  color: #f5f1eb;
-  font-size: 12px;
-  text-align: left;
-}
-.illustrative-card figcaption span {
-  color: #cab8c3;
-}
 .illustrative-videos .feedback-drag-hint {
   margin: 32px 0 12px;
   font-size: 13px;
@@ -232,20 +221,30 @@
 .feedback-carousel {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(210px, 28vw, 290px);
-  gap: 16px;
-  max-width: 1000px;
+  grid-auto-columns: clamp(172px, 16vw, 205px);
+  gap: 20px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding-bottom: 12px;
+  padding: 14px 10px 26px;
+  scroll-padding-inline: 10px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
-  scrollbar-color: #906077 #151016;
+  scrollbar-color: #a97c8d #f7f1ec;
   cursor: grab;
   user-select: none;
 }
 .feedback-carousel .illustrative-card {
   scroll-snap-align: start;
+}
+.feedback-carousel .illustrative-card:nth-child(odd) .illustrative-frame {
+  transform: rotate(-2deg);
+}
+.feedback-carousel .illustrative-card:nth-child(even) .illustrative-frame {
+  transform: translateY(6px) rotate(2deg);
+}
+.feedback-carousel .illustrative-card:focus-within .illustrative-frame {
+  transform: none;
 }
 .feedback-carousel[data-dragging=true] {
   scroll-snap-type: none;
@@ -258,12 +257,15 @@
   object-fit: contain;
 }
 .feedback-carousel .feedback-print button {
-  background: #0c090d;
+  background: #f4efe7;
+}
+.feedback-carousel .illustrative-frame:not(.feedback-print) img {
+  object-fit: cover;
 }
 @media (max-width: 680px) {
   .feedback-carousel {
-    grid-auto-columns: min(80%, 300px);
-    gap: 12px;
+    grid-auto-columns: min(63%, 228px);
+    gap: 14px;
   }
 }
 .hero-feedback-link {
