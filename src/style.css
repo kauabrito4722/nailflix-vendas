@@ -266,3 +266,20 @@
     gap: 12px;
   }
 }
+.hero-feedback-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 44px;
+  color: #efb4cf;
+  font-size: 13px;
+  font-weight: 550;
+}
+.hero-feedback-link:hover,
+.hero-feedback-link:focus-visible {
+  color: #fff1f7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
