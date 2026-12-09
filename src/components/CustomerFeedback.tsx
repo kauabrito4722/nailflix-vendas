@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { Play } from 'lucide-react';
 import { Modal, Reveal } from './UI';
 
-const videoIds = [1, 2] as const;
+const videoIds = [1, 2, 3, 4] as const;
 
 const feedbackImages = [
   { src: '/images/nailflix-feedback-1.webp', title: 'Inspirações no atendimento' },
