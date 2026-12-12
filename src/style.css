@@ -152,7 +152,7 @@
 /* Não Codei 16 e 12: títulos por palavras e luz discreta no Premium. */
 .app-demo-mobile .demo-plan-note{font-size:13px;margin:12px 0 22px}
 .app-demo-mobile .demo-poster,
-.app-demo-mobile .app-demo-device video{display:block;width:100%;height:auto;aspect-ratio:1/2;object-fit:contain;border-radius:21px}
+.app-demo-mobile .app-demo-device video{display:block;width:100%;height:auto;aspect-ratio:532/996;object-fit:contain;border-radius:21px}
 .app-demo-mobile .demo-play{padding-top:0}
 .word-reveal-title .title-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.13em;margin-bottom:-.13em;white-space:pre}.title-word-mask>span{display:inline-block}.pointer-glow{position:relative;isolation:isolate}.pointer-glow:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(330px circle at var(--glow-x,50%) var(--glow-y,30%),#d5ab6830,transparent 75%);opacity:0;transition:opacity .3s}.pointer-glow[data-glow=active]:after{opacity:1}
 @media(hover:none),(pointer:coarse){.pointer-glow:after{opacity:.4;background:radial-gradient(ellipse at 50% 0,#d5ab681a,transparent 70%)}}

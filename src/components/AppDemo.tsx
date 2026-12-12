@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 
-const demoVideo = '/videos/nailflix-mobile-tour.mp4';
-const demoPoster = '/images/nailflix-mobile-poster.webp';
+const demoVideo = '/videos/nailflix-tour-v2.mp4';
+const demoPoster = '/images/nailflix-tour-v2.webp';
 
 export function AppDemo() {
   const [started, setStarted] = useState(false);
@@ -22,9 +22,9 @@ export function AppDemo() {
           onError={() => setError(true)}/>
       ) : (
         <>
-          <img className="demo-poster" src={demoPoster} alt="" width={640} height={1280} loading="lazy"/>
+          <img className="demo-poster" src={demoPoster} alt="" width={532} height={996} loading="lazy"/>
           <button className="demo-play" onClick={() => setStarted(true)} aria-label="Assistir à demonstração real da NailFlix">
-            <span><Play size={25} fill="currentColor"/></span><b>Veja por dentro</b><small>42 segundos · sem áudio</small>
+            <span><Play size={25} fill="currentColor"/></span><b>Veja por dentro</b><small>39 segundos · sem áudio</small>
           </button>
         </>
       )}
